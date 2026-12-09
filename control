@@ -1,0 +1,9 @@
+Package: com.padeyanto.uikitquartz60
+Name: UIKit + QuartzCore 60Hz
+Version: 1.0.0
+Architecture: iphoneos-arm64
+Description: Keeps UIKit/Core Animation display links requesting 60 FPS on iOS 15.
+Maintainer: Local Build
+Author: Local Build
+Section: Tweaks
+Depends: firmware (>= 15.0)
