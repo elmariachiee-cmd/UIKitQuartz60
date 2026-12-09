@@ -1,0 +1,39 @@
+
+name: Build UIKitQuartz60
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install Theos
+        run: |
+          git clone --recursive https://github.com/theos/theos.git $HOME/theos
+          echo "$HOME/theos/bin" >> $GITHUB_PATH
+          echo "THEOS=$HOME/theos" >> $GITHUB_ENV
+
+      - name: Install SDK
+        run: |
+          git clone --depth 1 https://github.com/theos/sdks.git $RUNNER_TEMP/sdks
+          mkdir -p "$HOME/theos/sdks"
+          cp -R "$RUNNER_TEMP/sdks/"*.sdk "$HOME/theos/sdks/"
+
+      - name: Compile DEB
+        run: |
+          make package FINALPACKAGE=1
+
+      - name: Upload DEB
+        uses: actions/upload-artifact@v4
+        with:
+          name: UIKitQuartz60-DEB
+          path: packages/*.deb
+          if-no-files-found: error
